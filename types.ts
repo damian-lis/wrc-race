@@ -1,4 +1,5 @@
 export type Race = {
+  ordinalNumber?: number;
   id?: string;
   country: string;
   stage: string;
