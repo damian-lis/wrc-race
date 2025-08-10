@@ -8,4 +8,5 @@ export type Race = {
   time: string;
   date: string;
   racenet?: string;
+  notes?: string;
 };

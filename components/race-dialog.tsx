@@ -24,6 +24,7 @@ import { Race } from '@/types';
 import { categoriesWithCars, countriesWithStages } from '@/app/data';
 import { API_URL } from '@/app/constants';
 import { Input } from './ui/input';
+import { Textarea } from './ui/textarea';
 
 interface RaceDialogProps {
   onConfirm: () => void;
@@ -47,6 +48,7 @@ export const RaceDialog = ({
   const [surface, setSurface] = useState('');
   const [time, setTime] = useState('');
   const [racenet, setRacenet] = useState('');
+  const [notes, setNotes] = useState('');
 
   const [existingRace, setExistingRace] = useState<Race | null>(null);
 
@@ -84,6 +86,7 @@ export const RaceDialog = ({
     setSurface('');
     setTime('');
     setRacenet('');
+    setNotes('');
     setExistingRace(null);
   };
 
@@ -150,7 +153,8 @@ export const RaceDialog = ({
       setCarClass(defaultValue.carClass);
       setCar(defaultValue.car);
       setSurface(defaultValue.surface);
-      setRacenet(defaultValue.racenet ?? '');
+      setRacenet(defaultValue.racenet || '');
+      setNotes(defaultValue.notes || '');
       setTime('');
     }
   }, [defaultValue, open]);
@@ -205,13 +209,25 @@ export const RaceDialog = ({
                 )
               ))}
           </div>
+          <div className="flex items-center gap-4 flex-col mt-4">
+            <span className="text-2xl font-bold">NOTES</span>
+            <Textarea
+              className="h-[300px]"
+              onChange={(e) => setNotes(e.target.value)}
+              value={notes}
+            />
+          </div>
           <DialogFooter className="pt-4">
             <div className="flex justify-between w-full">
               <DialogClose asChild>
                 <Button variant="outline">Close</Button>
               </DialogClose>
               <Button
-                disabled={time.length < 9 || !isBetterTime || loading}
+                disabled={
+                  loading ||
+                  (time.length === 9 && !isBetterTime) ||
+                  (!!time.length && time.length < 9)
+                }
                 onClick={() => {
                   const newRace = {
                     ...(defaultValue || existingRace),
@@ -220,8 +236,9 @@ export const RaceDialog = ({
                     carClass,
                     surface,
                     car,
-                    time,
+                    time: time || (defaultValue || existingRace)?.time || '',
                     racenet,
+                    notes,
                     date: new Date().toISOString(),
                   };
                   editRace(newRace);
@@ -380,6 +397,14 @@ export const RaceDialog = ({
             <TimeInput smallInput value={time} onChange={setTime} />
           </div>
         </div>
+        <div className="flex items-center gap-x-4">
+          <Label className="w-30 max-w-[150px]">Notes</Label>
+          <Textarea
+            className="h-[300px]"
+            onChange={(e) => setNotes(e.target.value)}
+            value={notes}
+          />
+        </div>
         <DialogFooter className="pt-4">
           <div className="flex justify-between w-full">
             <DialogClose asChild>
@@ -405,6 +430,7 @@ export const RaceDialog = ({
                   car,
                   time,
                   racenet,
+                  notes,
                   date: new Date().toISOString(),
                 };
                 addRace(newRace);

@@ -34,8 +34,8 @@ export const TimeInput = ({
   }, []);
 
   useEffect(() => {
-    if (!minutes && !seconds && !millis) return;
-    const combined = `${minutes}:${seconds}.${millis}`;
+    const combined = `${minutes ? `${minutes}:` : ''}${seconds ? `${seconds}.` : ''}${millis}`;
+
     if (debounceTimeout.current) clearTimeout(debounceTimeout.current);
     debounceTimeout.current = setTimeout(() => {
       onChange(combined);

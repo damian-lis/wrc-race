@@ -79,6 +79,9 @@ export const RaceTable = ({
             <TableHead className="bg-gray-400 text-center font-bold border-1 border-black">
               RACENET
             </TableHead>
+            <TableHead className="bg-gray-400 text-center font-bold border-1 border-black">
+              NOTES
+            </TableHead>
             <TableHead className="bg-gray-400 text-center font-bold border-1 border-black w-10 rounded-tr-md" />
           </TableRow>
         </TableHeader>
@@ -126,7 +129,10 @@ export const RaceTable = ({
                   {race.time}
                 </TableCell>
                 <TableCell className="border-1 text-center border-black">
-                  {race.racenet ?? '-'}
+                  {race.racenet || '-'}
+                </TableCell>
+                <TableCell className="border-1 text-center border-black max-w-[30px] truncate">
+                  {race.notes || '-'}
                 </TableCell>
                 <TableCell
                   className={`border-1 text-center border-black w-10 ${
