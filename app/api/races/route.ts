@@ -37,8 +37,12 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    const haveAllValues = Object.values(body).every((value) => Boolean(value));
-    if (!haveAllValues) {
+    const { notes, ...requiredFields } = body;
+
+    const haveAllRequiredFields = Object.values(requiredFields).every(
+      (value) => Boolean(value),
+    );
+    if (!haveAllRequiredFields) {
       return new Response(
         JSON.stringify({ error: 'Missing required fields' }),
         {
@@ -56,7 +60,8 @@ export async function POST(request: Request) {
     const newRace = {
       id: randomUUID(),
       ordinalNumber: races.length + 1,
-      ...body,
+      ...requiredFields,
+      notes,
     };
 
     races.push(newRace);
