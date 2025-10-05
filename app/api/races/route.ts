@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    const { notes, ...requiredFields } = body;
+    const { notes, racenet, ...requiredFields } = body;
 
     const haveAllRequiredFields = Object.values(requiredFields).every(
       (value) => Boolean(value),
@@ -62,6 +62,7 @@ export async function POST(request: Request) {
       ordinalNumber: races.length + 1,
       ...requiredFields,
       notes,
+      racenet
     };
 
     races.push(newRace);
