@@ -148,9 +148,9 @@ export default function Home() {
         onConfirm={fetchRaces}
         races={races}
       />
-      <div className="px-10 pb-10 bg-gray-900 min-h-screen">
+      <div className="px-10 pb-10 bg-gray-900 min-h-screen relative">
         <div className="max-w-[3000px] mx-auto">
-          <div className="flex justify-between items-center">
+          <div className={"flex justify-between items-center sticky top-0 right-0 z-50 bg-gray-900/80 backdrop-blur border-b border-white/10"}>
             <Button
               variant="secondary"
               disabled={exporting}
